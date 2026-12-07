@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Зерно — обжарочная specialty-кофе</title>
+  <meta name="description" content="Свежая обжарка каждый вторник. Подписка на кофе с доставкой по городу.">
+  <meta name="theme-color" content="#f6f1ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16120f" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Зерно — на главную">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32">
+          <ellipse cx="16" cy="16" rx="10" ry="14" transform="rotate(30 16 16)" fill="currentColor"/>
+          <path d="M11 6 C 20 12, 12 20, 21 26" stroke="var(--bg)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span>Зерно</span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="#catalog">Каталог</a></li>
+          <li><a href="#how">Как это работает</a></li>
+          <li><a href="#subscribe">Подписка</a></li>
+        </ul>
+      </nav>
+      <a class="button button-small" href="#subscribe">Оформить подписку</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Обжарка каждый вторник</p>
+          <h1 id="hero-title">Свежий кофе к&nbsp;вашей двери, пока зерно ещё помнит огонь</h1>
+          <p class="lead">
+            Обжариваем небольшими партиями и&nbsp;отправляем в&nbsp;течение 48&nbsp;часов.
+            Выберите зерно, частоту доставки и&nbsp;помол — остальное сделаем мы.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#subscribe">Выбрать подписку</a>
+            <a class="button button-ghost" href="#catalog">Смотреть каталог</a>
+          </div>
+          <p class="next-roast" aria-live="polite">
+            Ближайшая обжарка: <strong id="next-roast-date">…</strong>
+          </p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 240 240" width="240" height="240">
+            <g class="steam">
+              <path d="M95 60 C 85 45, 105 35, 95 20" />
+              <path d="M120 60 C 110 45, 130 35, 120 20" />
+              <path d="M145 60 C 135 45, 155 35, 145 20" />
+            </g>
+            <rect x="60" y="75" width="120" height="110" rx="18" fill="var(--accent)"/>
+            <path d="M180 100 h14 a22 22 0 0 1 0 44 h-14" fill="none" stroke="var(--accent)" stroke-width="12"/>
+            <ellipse cx="120" cy="200" rx="90" ry="12" fill="var(--surface-strong)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog" aria-labelledby="catalog-title">
+      <div class="container">
+        <h2 id="catalog-title">Каталог</h2>
+        <p class="section-lead">Цены указаны за&nbsp;пачку 250&nbsp;г.</p>
+
+        <div class="filters" role="group" aria-label="Фильтр по способу заваривания">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" class="chip" data-filter="espresso" aria-pressed="false">Эспрессо</button>
+          <button type="button" class="chip" data-filter="filter" aria-pressed="false">Фильтр</button>
+          <button type="button" class="chip" data-filter="decaf" aria-pressed="false">Без кофеина</button>
+        </div>
+
+        <p class="visually-hidden" id="catalog-status" aria-live="polite"></p>
+        <ul class="cards" id="product-list"></ul>
+        <p class="empty-state" id="empty-state" hidden>
+          В этой категории пока ничего нет. Выберите «Все», чтобы увидеть весь каталог.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title">Как это работает</h2>
+        <ol class="steps">
+          <li>
+            <h3>Выберите зерно</h3>
+            <p>8&nbsp;сортов из&nbsp;Эфиопии, Колумбии, Кении и&nbsp;Бразилии. Описание вкуса — на&nbsp;каждой карточке.</p>
+          </li>
+          <li>
+            <h3>Настройте доставку</h3>
+            <p>Раз в&nbsp;неделю, раз в&nbsp;2&nbsp;недели или раз в&nbsp;месяц. Пауза и&nbsp;отмена — в&nbsp;один клик.</p>
+          </li>
+          <li>
+            <h3>Получите свежую обжарку</h3>
+            <p>Курьер привезёт пачку в&nbsp;течение 48&nbsp;часов после обжарки. Доставка по&nbsp;городу бесплатна.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="subscribe" aria-labelledby="subscribe-title">
+      <div class="container form-layout">
+        <div>
+          <h2 id="subscribe-title">Оформите подписку</h2>
+          <p class="section-lead">Первая пачка — со&nbsp;скидкой 20&nbsp;%. Оплата после доставки.</p>
+        </div>
+
+        <form id="subscribe-form" class="form" novalidate>
+          <div class="field">
+            <label for="name">Имя</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Анна…" required aria-describedby="name-error">
+            <p class="field-error" id="name-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Электронная почта</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="anna@example.com…" required aria-describedby="email-error">
+            <p class="field-error" id="email-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="phone">Телефон <span class="optional">(необязательно)</span></label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 123-45-67…" aria-describedby="phone-error">
+            <p class="field-error" id="phone-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="frequency">Частота доставки</label>
+            <select id="frequency" name="frequency" autocomplete="off">
+              <option value="weekly">Раз в неделю</option>
+              <option value="biweekly" selected>Раз в 2 недели</option>
+              <option value="monthly">Раз в месяц</option>
+            </select>
+          </div>
+
+          <fieldset class="field">
+            <legend>Помол</legend>
+            <div class="radio-group">
+              <label class="radio"><input type="radio" name="grind" value="beans" checked> <span>В зёрнах</span></label>
+              <label class="radio"><input type="radio" name="grind" value="espresso"> <span>Под эспрессо</span></label>
+              <label class="radio"><input type="radio" name="grind" value="filter"> <span>Под фильтр</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="checkbox">
+              <input type="checkbox" name="consent" id="consent" required aria-describedby="consent-error">
+              <span>Согласен получать письма о&nbsp;статусе доставки</span>
+            </label>
+            <p class="field-error" id="consent-error"></p>
+          </div>
+
+          <button type="submit" class="button button-block" id="submit-button">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="button-label">Оформить подписку</span>
+          </button>
+
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> <span translate="no">Зерно</span>. Обжарочная specialty-кофе.</p>
+      <p><a href="mailto:hello@example.com">hello@example.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>
