@@ -4,11 +4,733 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Зерно — обжарочная specialty-кофе</title>
+  <meta name="claude:search" content="Лендинг выдуманной обжарочной кофе «Зерно»: каталог из восьми сортов с фильтрами, блок о том, как работает подписка, и форма оформления подписки с проверкой полей. Тёплая кофейная палитра, иллюстрация чашки, светлая и тёмная тема. Демо-сайт по правилам Web Interface Guidelines.">
   <meta name="description" content="Свежая обжарка каждый вторник. Подписка на кофе с доставкой по городу.">
   <meta name="theme-color" content="#f6f1ea" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#16120f" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f1ea;
+  --surface: #ffffff;
+  --surface-strong: #e9dfd2;
+  --text: #22180f;
+  --text-muted: #5f5145;
+  --accent: #a2461f;
+  --accent-hover: #833614;
+  --accent-text: #ffffff;
+  --border: #d8cbbb;
+  --error: #b3261e;
+  --success: #2e6b34;
+  --focus: #1f5fbf;
+  --radius: 14px;
+  --header-h: 64px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16120f;
+    --surface: #211b16;
+    --surface-strong: #2e251e;
+    --text: #f3ebe2;
+    --text-muted: #bcae9f;
+    --accent: #e07a4a;
+    --accent-hover: #f0956a;
+    --accent-text: #1a0f08;
+    --border: #3d3229;
+    --error: #ff8a80;
+    --success: #8fd19a;
+    --focus: #8ab4ff;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--accent);
+  touch-action: manipulation;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  width: min(1120px, 100% - 2 * max(20px, env(safe-area-inset-left), env(safe-area-inset-right)));
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: 0;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 0 0 8px 8px;
+  transform: translateY(-110%);
+  transition: transform 0.15s ease-out;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  color: var(--bg);
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding-top: env(safe-area-inset-top);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: var(--header-h);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--accent);
+}
+
+.nav-list {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-list a:hover {
+  background: var(--surface-strong);
+  color: var(--text);
+}
+
+nav {
+  margin-left: auto;
+}
+
+@media (max-width: 760px) {
+  nav {
+    display: none;
+  }
+  .header-inner > .button {
+    margin-left: auto;
+  }
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.button:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--accent-text);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button-ghost {
+  background: transparent;
+  color: var(--accent);
+}
+
+.button-ghost:hover {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.button-small {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 0.9375rem;
+}
+
+.button-block {
+  width: 100%;
+}
+
+.button[disabled] {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.button[aria-busy="true"] .spinner {
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Hero */
+.hero {
+  padding: clamp(48px, 8vw, 96px) 0;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+@media (max-width: 760px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .hero-art {
+    display: none;
+  }
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 0 0 28px;
+  max-width: 56ch;
+  font-size: 1.1875rem;
+  color: var(--text-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.next-roast {
+  margin: 24px 0 0;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-art {
+  justify-self: center;
+  color: var(--accent);
+}
+
+.hero-art svg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+}
+
+.steam path {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0.6;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: steam 2.2s ease-in-out 2 both; /* < 5 s, so no pause control is needed */
+}
+
+.steam path:nth-child(2) { animation-delay: 0.4s; }
+.steam path:nth-child(3) { animation-delay: 0.8s; }
+
+@keyframes steam {
+  0%, 100% { opacity: 0.2; transform: translateY(6px); }
+  50% { opacity: 0.7; transform: translateY(-4px); }
+}
+
+/* Sections */
+.section {
+  padding: clamp(56px, 8vw, 96px) 0;
+}
+
+.section-alt {
+  background: var(--surface-strong);
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.75rem, 3.5vw, 2.375rem);
+  letter-spacing: -0.01em;
+}
+
+.section-lead {
+  margin: 0 0 32px;
+  color: var(--text-muted);
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.chip {
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.card-origin {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.card-notes {
+  margin: 0;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.price {
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.empty-state {
+  padding: 32px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Steps */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 24px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps h3 {
+  margin: 0 0 8px;
+  font-size: 1.1875rem;
+}
+
+.steps p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Form */
+.form-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 48px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .form-layout {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+.form {
+  display: grid;
+  gap: 20px;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field > label,
+legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+legend {
+  margin-bottom: 6px;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--bg);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+input:hover,
+select:hover {
+  border-color: var(--text-muted);
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+input[type="text"]:focus-visible,
+input[type="email"]:focus-visible,
+input[type="tel"]:focus-visible,
+select:focus-visible {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 40%, transparent);
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.radio,
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.radio {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.radio:hover {
+  border-color: var(--accent);
+}
+
+.radio:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.radio:focus-within,
+.checkbox:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.radio input:focus-visible,
+.checkbox input:focus-visible {
+  outline: none;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.field-error {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--error);
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.form-status {
+  margin: 0;
+  font-weight: 600;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status.is-success {
+  color: var(--success);
+}
+
+.form-status.is-error {
+  color: var(--error);
+}
+
+/* Footer */
+.site-footer {
+  padding: 32px 0 calc(32px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .steam path {
+    animation: none;
+    opacity: 0.5;
+  }
+  .spinner {
+    animation: none;
+    border-right-color: currentColor;
+    opacity: 0.6;
+  }
+}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -175,5 +897,243 @@
       <p><a href="mailto:hello@example.com">hello@example.com</a></p>
     </div>
   </footer>
+  <script>
+{
+"use strict";
+
+const LOCALE = document.documentElement.lang || "ru";
+
+const PRODUCTS = [
+  { id: "yirgacheffe", type: "filter", origin: "Эфиопия", name: "Иргачефф", notes: "Жасмин, бергамот, лимонная цедра. Лёгкое чайное тело.", price: 1290 },
+  { id: "huila", type: "espresso", origin: "Колумбия", name: "Уила", notes: "Карамель, красное яблоко, молочный шоколад.", price: 1090 },
+  { id: "nyeri", type: "filter", origin: "Кения", name: "Ньери AA", notes: "Чёрная смородина, томат, грейпфрут. Яркая сочная кислотность.", price: 1490 },
+  { id: "cerrado", type: "espresso", origin: "Бразилия", name: "Серрадо", notes: "Фундук, какао, тростниковый сахар. Плотное тело для молочных напитков.", price: 890 },
+  { id: "guji", type: "filter", origin: "Эфиопия", name: "Гуджи натуральная", notes: "Клубника, черника, тёмный шоколад.", price: 1390 },
+  { id: "blend", type: "espresso", origin: "Бленд", name: "Утренний бленд", notes: "Бразилия и Колумбия. Орехи, карамель, мягкая сладость.", price: 990 },
+  { id: "decaf-colombia", type: "decaf", origin: "Колумбия", name: "Декаф Сахарный тростник", notes: "Декофеинизация этилацетатом из сахарного тростника. Ирис, слива.", price: 1190 },
+  { id: "decaf-blend", type: "decaf", origin: "Бленд", name: "Вечерний декаф", notes: "Молочный шоколад, печенье. Без горечи даже в эспрессо.", price: 1090 },
+];
+
+const FILTER_LABELS = { all: "Все", espresso: "Эспрессо", filter: "Фильтр", decaf: "Без кофеина" };
+
+const priceFormat = new Intl.NumberFormat(LOCALE, { style: "currency", currency: "RUB", maximumFractionDigits: 0 });
+const dateFormat = new Intl.DateTimeFormat(LOCALE, { weekday: "long", day: "numeric", month: "long" });
+const countFormat = new Intl.PluralRules(LOCALE);
+
+/* ---------- Catalog ---------- */
+
+const list = document.getElementById("product-list");
+const emptyState = document.getElementById("empty-state");
+const catalogStatus = document.getElementById("catalog-status");
+const chips = Array.from(document.querySelectorAll(".chip"));
+
+function pluralizePositions(n) {
+  const forms = { one: "позиция", few: "позиции", many: "позиций", other: "позиции" };
+  return `${n} ${forms[countFormat.select(n)]}`;
+}
+
+function renderProducts(filter) {
+  const items = filter === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.type === filter);
+  const fragment = document.createDocumentFragment();
+
+  for (const p of items) {
+    const li = document.createElement("li");
+    li.className = "card";
+    li.innerHTML = `
+      <p class="card-origin"></p>
+      <h3></h3>
+      <p class="card-notes"></p>
+      <div class="card-footer">
+        <span class="price"></span>
+        <a class="button button-small button-ghost" href="#subscribe" data-coffee="${p.id}">Выбрать</a>
+      </div>`;
+    li.querySelector(".card-origin").textContent = p.origin;
+    li.querySelector("h3").textContent = p.name;
+    li.querySelector(".card-notes").textContent = p.notes;
+    li.querySelector(".price").textContent = priceFormat.format(p.price);
+    li.querySelector("a").setAttribute("aria-label", `Выбрать «${p.name}» для подписки`);
+    fragment.append(li);
+  }
+
+  list.replaceChildren(fragment);
+  emptyState.hidden = items.length > 0;
+  catalogStatus.textContent = `${FILTER_LABELS[filter]}: ${pluralizePositions(items.length)}`;
+}
+
+function setFilter(filter, { updateUrl = true } = {}) {
+  if (!(filter in FILTER_LABELS)) filter = "all";
+  for (const chip of chips) {
+    chip.setAttribute("aria-pressed", String(chip.dataset.filter === filter));
+  }
+  renderProducts(filter);
+
+  if (updateUrl) {
+    const url = new URL(location.href);
+    if (filter === "all") url.searchParams.delete("type");
+    else url.searchParams.set("type", filter);
+    try { history.replaceState(null, "", url); } catch {}
+  }
+}
+
+for (const chip of chips) {
+  chip.addEventListener("click", () => setFilter(chip.dataset.filter));
+}
+
+/* ---------- Next roast date ---------- */
+
+function nextTuesday(from = new Date()) {
+  const d = new Date(from);
+  const TUESDAY = 2;
+  const diff = (TUESDAY - d.getDay() + 7) % 7 || 7;
+  d.setDate(d.getDate() + diff);
+  return d;
+}
+
+document.getElementById("next-roast-date").textContent = dateFormat.format(nextTuesday());
+document.getElementById("year").textContent = new Intl.DateTimeFormat(LOCALE, { year: "numeric" }).format(new Date());
+
+/* ---------- Subscription form ---------- */
+
+const form = document.getElementById("subscribe-form");
+const submitButton = document.getElementById("submit-button");
+const submitLabel = submitButton.querySelector(".button-label");
+const formStatus = document.getElementById("form-status");
+
+// Coffee select, filled from the catalog
+const coffeeField = document.createElement("div");
+coffeeField.className = "field";
+coffeeField.innerHTML = `
+  <label for="coffee">Сорт</label>
+  <select id="coffee" name="coffee" autocomplete="off"></select>`;
+const coffeeSelect = coffeeField.querySelector("select");
+for (const p of PRODUCTS) {
+  coffeeSelect.add(new Option(`${p.name} — ${priceFormat.format(p.price)}`, p.id));
+}
+form.querySelector("#frequency").closest(".field").before(coffeeField);
+
+function selectCoffee(id, { updateUrl = true } = {}) {
+  if (!PRODUCTS.some((p) => p.id === id)) return;
+  coffeeSelect.value = id;
+  if (updateUrl) {
+    const url = new URL(location.href);
+    url.searchParams.set("coffee", id);
+    try { history.replaceState(null, "", url); } catch {}
+  }
+}
+
+list.addEventListener("click", (event) => {
+  const link = event.target.closest("a[data-coffee]");
+  if (link) selectCoffee(link.dataset.coffee);
+});
+
+coffeeSelect.addEventListener("change", () => selectCoffee(coffeeSelect.value));
+
+const validators = {
+  name(input) {
+    if (!input.value.trim()) return "Введите имя — так курьер поймёт, кому отдать заказ.";
+    return "";
+  },
+  email(input) {
+    const value = input.value.trim();
+    if (!value) return "Введите электронную почту, чтобы получать статус доставки.";
+    if (!input.checkValidity()) return "Проверьте адрес: он должен выглядеть как name@example.com.";
+    return "";
+  },
+  phone(input) {
+    const digits = input.value.replace(/\D/g, "");
+    if (digits && (digits.length < 10 || digits.length > 15)) {
+      return "Введите номер полностью, с кодом страны, например +7 900 123-45-67.";
+    }
+    return "";
+  },
+  consent(input) {
+    if (!input.checked) return "Отметьте согласие — без него не сможем прислать трек-номер.";
+    return "";
+  },
+};
+
+function validateField(input) {
+  const validate = validators[input.name];
+  if (!validate) return true;
+  const message = validate(input);
+  const errorEl = document.getElementById(`${input.id}-error`);
+  errorEl.textContent = message;
+  if (message) input.setAttribute("aria-invalid", "true");
+  else input.removeAttribute("aria-invalid");
+  return !message;
+}
+
+let isDirty = false;
+let isSubmitting = false;
+
+form.addEventListener("input", (event) => {
+  isDirty = true;
+  // Re-validate a field the user is fixing, so the error disappears as soon as it is resolved
+  if (event.target.getAttribute("aria-invalid") === "true") validateField(event.target);
+});
+
+form.addEventListener("focusout", (event) => {
+  if (event.target.value && validators[event.target.name]) validateField(event.target);
+});
+
+window.addEventListener("beforeunload", (event) => {
+  if (isDirty && !isSubmitting) {
+    event.preventDefault();
+    event.returnValue = "";
+  }
+});
+
+function fakeRequest(data) {
+  return new Promise((resolve) => setTimeout(() => resolve({ ok: true, data }), 1200));
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (isSubmitting) return;
+
+  formStatus.textContent = "";
+  formStatus.className = "form-status";
+
+  const fields = Array.from(form.querySelectorAll("input[name]")).filter((el) => validators[el.name]);
+  const invalid = fields.filter((el) => !validateField(el));
+
+  if (invalid.length > 0) {
+    invalid[0].focus();
+    formStatus.classList.add("is-error");
+    formStatus.textContent = "Исправьте отмеченные поля и отправьте форму снова.";
+    return;
+  }
+
+  isSubmitting = true;
+  submitButton.disabled = true;
+  submitButton.setAttribute("aria-busy", "true");
+  submitLabel.textContent = "Оформляем…";
+
+  try {
+    const result = await fakeRequest(Object.fromEntries(new FormData(form)));
+    if (!result.ok) throw new Error("Request failed");
+    const coffee = PRODUCTS.find((p) => p.id === coffeeSelect.value);
+    formStatus.classList.add("is-success");
+    formStatus.textContent = `Готово! Первая пачка «${coffee.name}» приедет после обжарки — ${dateFormat.format(nextTuesday())}. Письмо с деталями уже у вас в почте.`;
+    form.reset();
+    isDirty = false;
+  } catch {
+    formStatus.classList.add("is-error");
+    formStatus.textContent = "Не удалось оформить подписку. Проверьте интернет и нажмите «Оформить подписку» ещё раз.";
+  } finally {
+    isSubmitting = false;
+    submitButton.disabled = false;
+    submitButton.removeAttribute("aria-busy");
+    submitLabel.textContent = "Оформить подписку";
+  }
+});
+
+/* ---------- Initial state from URL ---------- */
+
+const params = new URLSearchParams(location.search);
+setFilter(params.get("type") || "all", { updateUrl: false });
+if (params.get("coffee")) selectCoffee(params.get("coffee"), { updateUrl: false });
+}
+  </script>
 </body>
 </html>
